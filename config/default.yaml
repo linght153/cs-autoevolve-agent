@@ -1,0 +1,122 @@
+# 智能客服质检与知识库自进化 Agent 配置文件
+
+# Agent基本配置
+agent:
+  name: "智能客服质检Agent"
+  version: "1.0.0"
+  description: "智能客服质检与知识库自进化系统"
+
+# 系统配置
+system:
+  # 日志级别: DEBUG, INFO, WARNING, ERROR
+  log_level: "INFO"
+  log_dir: "./logs"
+  
+  # 数据存储路径
+  data_dir: "./data"
+  
+  # 并发配置
+  max_workers: 4
+  
+# 质检模块配置
+quality:
+  # 响应时间阈值（秒）
+  response_time_threshold: 30
+  
+  # 质量分数阈值（低于此值触发告警）
+  quality_threshold: 0.7
+  
+  # 批处理大小
+  batch_size: 10
+  
+  # 检查间隔（秒）
+  check_interval: 5
+  
+  # 质检维度权重
+  weights:
+    response_time: 0.15
+    accuracy: 0.30
+    politeness: 0.20
+    resolution_rate: 0.25
+    communication_skill: 0.10
+
+# 知识库配置
+knowledge_base:
+  # 存储路径
+  storage_path: "./data/knowledge_base"
+  
+  # 知识有效性阈值（低于此值的知识将被清理）
+  effectiveness_threshold: 0.3
+  
+  # 相似度阈值（高于此值的知识将被合并）
+  similarity_threshold: 0.85
+  
+  # 最大知识条目数
+  max_entries: 10000
+  
+  # 自动优化间隔（秒）
+  optimize_interval: 86400  # 24小时
+
+# 自进化引擎配置
+evolution:
+  # 学习率
+  learning_rate: 0.1
+  
+  # 最小样本数（达到此数量才开始学习）
+  min_samples: 100
+  
+  # 置信度阈值
+  confidence_threshold: 0.7
+  
+  # 进化间隔（秒）
+  evolution_interval: 86400  # 24小时
+  
+  # 知识库更新间隔（秒）
+  kb_update_interval: 3600  # 1小时
+
+# API服务器配置
+api:
+  host: "0.0.0.0"
+  port: 8000
+  
+  # CORS配置
+  cors_origins:
+    - "*"
+  
+  # 请求超时（秒）
+  timeout: 30
+
+# Web仪表盘配置
+web:
+  # Streamlit端口
+  port: 8501
+  
+  # 刷新间隔（秒）
+  refresh_interval: 30
+
+# 通知配置
+notification:
+  # 启用通知
+  enabled: true
+  
+  # 通知方式: email, webhook, slack
+  channels:
+    - type: "webhook"
+      url: ""
+      events:
+        - "quality_alert"
+        - "evolution_complete"
+  
+  # 告警阈值
+  alert_threshold: 0.6
+
+# 性能监控配置
+monitoring:
+  # 启用性能监控
+  enabled: true
+  
+  # 指标收集间隔（秒）
+  metrics_interval: 60
+  
+  # 保留历史数据天数
+  retention_days: 30

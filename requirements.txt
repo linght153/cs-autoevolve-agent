@@ -1,0 +1,41 @@
+# 智能客服质检与知识库自进化 Agent 依赖包
+
+# Web框架
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+streamlit>=1.28.0
+
+# 数据处理
+pandas>=2.0.0
+numpy>=1.24.0
+
+# NLP处理
+jieba>=0.42.1
+
+# 配置管理
+pyyaml>=6.0.1
+python-dotenv>=1.0.0
+
+# 异步支持
+aiofiles>=23.2.0
+aiohttp>=3.9.0
+
+# 数据验证
+pydantic>=2.5.0
+
+# 可视化
+plotly>=5.18.0
+matplotlib>=3.8.0
+
+# 测试
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+
+# 代码质量
+black>=23.0.0
+flake8>=6.0.0
+mypy>=1.7.0
+
+# 文档
+mkdocs>=1.5.0
+mkdocs-material>=9.4.0
